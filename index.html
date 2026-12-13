@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>閱讀實驗</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="start">
+    <h1>閱讀實驗</h1>
+    <p class="how">
+      <kbd>↑</kbd> <kbd>↓</kbd> 選擇文章　<kbd>→</kbd> 開始（自動進入全螢幕）<br>
+      閱讀中：<kbd>→</kbd> 下一頁（一篇讀完自動接下一篇）　<kbd>←</kbd> 上一頁　<kbd>Esc</kbd> 結束
+    </p>
+    <ol id="list"></ol>
+  </section>
+
+  <main id="page" hidden></main>
+
+  <script src="articles.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
