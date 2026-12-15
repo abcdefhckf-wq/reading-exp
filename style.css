@@ -20,7 +20,7 @@ body {
   text-justify: inter-character;
   line-break: strict;
   overflow-wrap: anywhere;
-  cursor: none;                /* 閱讀時隱藏游標；外掛的定格／校準畫面會自行顯示游標 */
+  cursor: default;             /* 閱讀時顯示滑鼠游標 */
 }
 
 /* ── 開始畫面 ── */
