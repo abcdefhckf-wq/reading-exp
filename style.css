@@ -23,6 +23,13 @@ body {
   cursor: default;             /* 閱讀時顯示滑鼠游標 */
 }
 
+/* 英文文章：依單字間距對齊，不拆開單字 */
+#page[lang="en"] {
+  text-justify: inter-word;
+  line-break: auto;
+  overflow-wrap: break-word;
+}
+
 /* ── 開始畫面 ── */
 #start {
   max-width: 720px;
@@ -52,4 +59,4 @@ kbd {
 }
 #list li.sel .genre { background: #2f5d8c; color: #fff; }
 #list .title { font-size: 18px; font-weight: 600; }
-#list .len { margin-left: auto; color: #888; font-size: 13px; }
+#list .len { flex: none; margin-left: auto; color: #888; font-size: 13px; }

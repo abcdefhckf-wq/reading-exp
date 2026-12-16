@@ -18,6 +18,9 @@
 
   function clampIdx(i) { return Math.min(ARTICLES.length - 1, Math.max(0, i || 0)); }
 
+  /** 英文文章（lang: 'en'）：分頁不切斷單字，讀完只接英文文章 */
+  const isEn = (a) => a.lang === 'en';
+
   /** 外掛正在校準、定格、測試時，網頁不處理任何按鍵（避免定格時換頁） */
   const extBusy = () => !!document.querySelector('.gr-exp-freeze, .gr-exp-veil, .gr-calib-layer, .gr-acc-layer');
 
@@ -28,7 +31,7 @@
       const li = document.createElement('li');
       const g = document.createElement('span'); g.className = 'genre'; g.textContent = a.genre;
       const t = document.createElement('span'); t.className = 'title'; t.textContent = a.title;
-      const n = document.createElement('span'); n.className = 'len'; n.textContent = a.text.replace(/\s/g, '').length + ' 字';
+      const n = document.createElement('span'); n.className = 'len'; n.textContent = isEn(a) ? a.text.split(/\s+/).length.toLocaleString('en') + ' words' : a.text.replace(/\s/g, '').length + ' 字';
       li.append(g, t, n);
       if (i === sel) li.className = 'sel';
       listEl.appendChild(li);
@@ -69,14 +72,18 @@
 
   function articleText(i) {
     const a = ARTICLES[i];
+    const open = isEn(a) ? '“' : '《', close = isEn(a) ? '”' : '》';
     const paras = a.text.split('\n').map((p) => p.trim()).filter(Boolean);
-    return '《' + a.title + '》' + paras.map((p) => '　　' + p).join('');   // 段落以全形空格縮排相接，不換行，讓每一行都排滿
+    return open + a.title + close + paras.map((p) => '　　' + p).join('');   // 段落以全形空格縮排相接，不換行，讓每一行都排滿
   }
 
-  /** 從第 i 篇開始，依序接上其後各篇（繞一圈），讓每一頁都鋪滿，不會出現半頁空白 */
+  /** 從第 i 篇開始，依序接上其後同語言的各篇（繞一圈），讓每一頁都鋪滿，不會出現半頁空白 */
   function streamFrom(i) {
     const n = ARTICLES.length, parts = [];
-    for (let k = 0; k < n * 2; k++) parts.push(articleText((i + k) % n));
+    for (let k = 0; k < n * 2; k++) {
+      const j = (i + k) % n;
+      if (isEn(ARTICLES[j]) === isEn(ARTICLES[i])) parts.push(articleText(j));
+    }
     return parts.join('　　');
   }
 
@@ -94,6 +101,10 @@
       if (fits(s, mid)) lo = mid; else hi = mid - 1;
     }
     let e = lo;
+    if (isEn(ARTICLES[art])) {                     // 英文：退到最近的空白，不把單字切成兩半
+      while (e > s + 1 && !/\s/.test(text[e - 1]) && !/\s/.test(text[e])) e--;
+      return e > s + 1 ? e : lo;
+    }
     for (let k = 0; k < 3 && e > s + 1 && NO_LINE_START.includes(text[e]); k++) e--;   // 下一頁不以標點開頭
     return e;
   }
@@ -105,7 +116,7 @@
   }
 
   function openArticle(i) {
-    art = i; text = streamFrom(i); starts = [0]; pageIdx = 0;
+    art = i; pageEl.lang = isEn(ARTICLES[i]) ? 'en' : 'zh-Hant'; text = streamFrom(i); starts = [0]; pageIdx = 0;
     layout(); render();
   }
 

@@ -1,6 +1,6 @@
 # 閱讀實驗網站
 
-搭配「視線中斷偵測與焦點還原」Chrome 擴充功能使用的全螢幕閱讀頁面。內含 13 篇長篇（各約 10,000 字），題材涵蓋職場、無限流、古風、玄幻、末世、都市愛情、重生、甜寵、虐戀與恐怖，全部為原創，共約 132,400 字。一篇讀完會在同一頁直接接下一篇。
+搭配「視線中斷偵測與焦點還原」Chrome 擴充功能使用的全螢幕閱讀頁面。內含 13 篇中文長篇（各約 10,000 字）與 3 篇英文長篇（各約 6,500 個英文單字），題材涵蓋職場、無限流、古風、玄幻、末世、都市愛情、重生、甜寵、虐戀與恐怖，全部為原創，中文共約 132,400 字。一篇讀完會在同一頁直接接下一篇（中文接中文，英文接英文）。
 
 ## 檔案
 
@@ -11,6 +11,7 @@
 | `app.js` | 自動排版、分頁、方向鍵操作 |
 | `articles.js` | 建立空的文章清單，必須最先載入 |
 | `long4.js`～`long16.js` | 十三篇長篇小說，一個檔案一篇 |
+| `long17.js`～`long19.js` | 三篇英文長篇小說（檔案裡標有 `lang: 'en'`，分頁時不會切斷單字） |
 | `.nojekyll` | 讓 GitHub Pages 直接提供檔案，不經過 Jekyll 處理 |
 
 ## 放上 GitHub Pages
@@ -21,7 +22,7 @@
 3. 到儲存庫的 **Settings → Pages**，**Source** 選 **Deploy from a branch**，Branch 選 **main**、資料夾選 **/ (root)**，按 **Save**。
 4. 等 1～2 分鐘，同一頁上方會出現網址：`https://你的帳號.github.io/reading-exp/`。
 
-之後要改文章，只要在 GitHub 上編輯對應的 `long4.js`～`long16.js` 並 Commit，網站幾分鐘內會自動更新。
+之後要改文章，只要在 GitHub 上編輯對應的 `long4.js`～`long19.js` 並 Commit，網站幾分鐘內會自動更新。
 
 ## 操作方式
 
@@ -79,7 +80,10 @@ Mac 上的 Alt 是 Option 鍵。按鍵可以在 `chrome://extensions/shortcuts` 
 | 11 | 虐戀追妻 | 離婚後我假死消失，冷血前夫抱著空骨灰盒守了三年（22 章） | 10,071 |
 | 12 | 規則怪談 | 月租三千的平安公寓，有一條住戶守則千萬不能相信（23 章） | 10,258 |
 | 13 | 民俗恐怖 | 爺爺頭七那晚，全村人都叫我千萬別替他開門（23 章） | 10,314 |
+| 14 | 英文・印度包辦婚姻・復仇愛情 | The Night I Took My Runaway Sister’s Place, the Groom Smiled and Said He’d Come for Revenge（22 章） | 6,415 個英文單字 |
+| 15 | 英文・印度史詩・驚悚冒險 | The Eighth Immortal, Erased from the Epics, Knocked on My Door at Midnight（22 章） | 6,393 個英文單字 |
+| 16 | 英文・台印跨國虐戀 | Three Months Pregnant, I Flew to India to Find Him, and Walked In on His Wedding（22 章） | 6,757 個英文單字 |
 
 全部為本專案原創內容，各篇之間幾乎沒有重複的長句，方便外掛依句子定位高光。
 
-上傳到 GitHub 時，記得把 `long4.js`～`long16.js` 也一起上傳。
+上傳到 GitHub 時，記得把 `long4.js`～`long19.js` 也一起上傳。
