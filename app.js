@@ -2,6 +2,7 @@
  * app.js — 全螢幕閱讀頁
  * 操作：開始畫面 ↑↓ 選文章、→ 開始；閱讀中 → 下一頁、← 上一頁、Esc 結束。
  * 網址參數（選用）：?a=3 預選第 3 篇｜?fs=28 固定字級（px）｜?full=0 不自動進入全螢幕
+ *                  ?lh=2.3 行距（字高的倍數）｜?ls=0.125 字距（字寬的倍數）
  */
 (() => {
   'use strict';
@@ -9,7 +10,8 @@
   const startEl = document.getElementById('start');
   const listEl = document.getElementById('list');
   const pageEl = document.getElementById('page');
-  const LINE_HEIGHT = 1.9;
+  const LINE_HEIGHT = 2.3;                                  // 行距：字高的倍數
+  const LETTER_SPACING = { zh: 0.125, en: 0.03 };           // 字距：字寬的倍數（中文 1/8 字寬）
   const NO_LINE_START = '，。、；：！？）」』》〉…—,.;:!?)';   // 不讓新的一頁以這些標點開頭
 
   let mode = 'start';          // 'start' | 'read'
@@ -54,8 +56,15 @@
     return Math.round(Math.min(36, Math.max(20, innerWidth / 46)));
   }
 
+  /** 讀取網址參數的數值，超出範圍就用預設值 */
+  function numParam(name, min, max, def) {
+    const v = parseFloat(qs.get(name));
+    return v >= min && v <= max ? v : def;
+  }
+
   function layout() {
-    const fs = fontPx(), lh = Math.round(fs * LINE_HEIGHT);
+    const fs = fontPx(), lh = Math.round(fs * numParam('lh', 1.2, 4, LINE_HEIGHT));
+    const ls = numParam('ls', 0, 1, isEn(ARTICLES[art]) ? LETTER_SPACING.en : LETTER_SPACING.zh);
     const padX = Math.max(12, Math.round(innerWidth * 0.012));
     const minPadY = Math.max(8, Math.round(innerHeight * 0.012));
     const lines = Math.max(3, Math.floor((innerHeight - 2 * minPadY) / lh));
@@ -63,6 +72,7 @@
     Object.assign(pageEl.style, {
       fontSize: fs + 'px',
       lineHeight: lh + 'px',
+      letterSpacing: ls + 'em',
       left: padX + 'px',
       width: (innerWidth - 2 * padX) + 'px',
       top: Math.round((innerHeight - h) / 2) + 'px',

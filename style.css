@@ -25,6 +25,7 @@ body {
 
 /* 英文文章：依單字間距對齊，不拆開單字 */
 #page[lang="en"] {
+  word-spacing: 0.12em;
   text-justify: inter-word;
   line-break: auto;
   overflow-wrap: break-word;
